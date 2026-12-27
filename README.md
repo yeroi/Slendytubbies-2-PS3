@@ -1,23 +1,26 @@
 # Slendytubbies II
 
-Versión experimental para PS3 y Windows de 64 bits. Proyecto de la comunidad sin afiliación oficial.
+**[Download latest version](https://github.com/yeroi/Slendytubbies-2-PS3/releases/latest)** · [Changelog](CHANGELOG.md)
 
-[Descargar v1.0.0](https://github.com/yeroi/Slendytubbies-2-PS3/releases/tag/v1.0.0) · [Historial de cambios](CHANGELOG.md)
+Community project for PlayStation 3 and Windows x64. This is an experimental port, not an official release.
 
-## Contenido
+## Play
 
-Código de juego y de integración de esta edición, herramientas de compilación e iconos. Es una distribución de código para integrar en el proyecto de Unity correspondiente. El repositorio por sí solo no contiene los mapas, escenas, modelos, música, bibliotecas externas ni el SDK de consola.
+Choose **Win64.zip** in Releases and extract the entire folder before launching the executable. The **Unity-PS3.pkg** asset is the Unity export. A separately signed package, if available, is listed separately. Installing the same title ID can replace an existing installation. Console startup and cross-platform play still need verification.
 
-1. Abre tu proyecto de esta edición con Unity 5.4.0b3 y haz una copia de seguridad.
-2. Integra los archivos de `Assets` conservando los archivos `.meta` y las dependencias de tu proyecto.
-3. Comprueba el orden de las escenas en Build Settings. Los métodos de exportación están en `Assets/Editor`. PS3 requiere un entorno de desarrollo compatible.
+## Open in Unity
 
-## Partidas
+1. Download **Source code (zip)** from the release or clone the repository.
+2. Extract it and open the directory containing **Assets** and **ProjectSettings** with Unity **5.4.0b3**. Let Unity rebuild its Library on the first launch.
+3. In Build Settings, open the first enabled scene and switch to the Windows standalone target for local play. Preserve the scene order and the included .meta files.
+4. PS3 builds require your own compatible platform module, SDK and local packaging configuration. Place your own DLCconfig.txt under Assets/PS3 Submission Package before exporting. Build output, temporary data and local credentials are excluded from the project.
 
-Selecciona Europa y compara la edición y la referencia de seis caracteres en los dos equipos. La lista muestra salas de la misma versión. Las salas privadas y las partidas ya iniciadas pueden quedar fuera de la lista pública.
+### Photon
 
-Para usar tu aplicación Photon Realtime, copia `SL1.CFG.example` como `SL1.CFG` junto al ejecutable de Windows o en la raíz del USB de PS3. Completa el App ID. El nombre opcional admite hasta 16 letras ASCII, números, guiones y guiones bajos. Un nombre elegido en el juego tiene prioridad. El ID predeterminado está vacío en el código publicado.
+Use one Photon Realtime application for all editions. Matchmaking separates different game versions. For an online session, use the same edition and version, select Europe and compare the short channel code on each device. Private rooms may require a code.
 
-## Créditos
+Copy `SL1.CFG.example` to `SL1.CFG` next to the executable on Windows or at the root of a USB drive on PS3. Enter your own App ID. The optional player name accepts up to 16 letters, numbers, underscores or hyphens. The checked-in source leaves the default App ID blank.
 
-Slendytubbies pertenece a sus respectivos titulares. Los iconos proceden de [Gamepad Prompt Asset Pack](https://github.com/AL2009man/Gamepad-Prompt-Asset-Pack), de Al. Lopez. Su licencia MIT figura en [DS3-LICENSE.txt](Assets/DS3-LICENSE.txt) y corresponde únicamente a los iconos.
+## Credits
+
+Slendytubbies belongs to its respective owners. Controller prompts come from [Gamepad Prompt Asset Pack](https://github.com/AL2009man/Gamepad-Prompt-Asset-Pack) by Al. Lopez. The [MIT license](Assets/DS3-LICENSE.txt) applies to the icons only.
