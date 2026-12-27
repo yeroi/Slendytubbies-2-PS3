@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using CodeStage.AntiCheat.ObscuredTypes;
@@ -114,6 +114,16 @@ public class ConnectMenu : Photon.MonoBehaviour
 	private void Start()
 	{
 		PhotonNetwork.isMessageQueueRunning = true;
+        spanish=PlayerPrefs.GetInt("language")==1;
+        string app=PlayerPrefs.GetInt("customserver")==0?PlayerPrefs.GetString("appid",""):PlayerPrefs.GetString("id","");
+        if(string.IsNullOrEmpty(app)){
+            app=UsbOptions.Read().AppId;
+            PlayerPrefs.SetInt("customserver",0);
+            PlayerPrefs.SetString("appid",app);
+        }
+        channel=UsbOptions.Channel("SL2 "+RoomVersion,app);
+        opened=Time.frameCount;
+        deadline=Time.realtimeSinceStartup+15;
 		Screen.lockCursor = false;
 		allRooms = PhotonNetwork.GetRoomList();
 		newRoomName = "Room Name " + UnityEngine.Random.Range(111, 999);
@@ -158,14 +168,75 @@ public class ConnectMenu : Photon.MonoBehaviour
     string status="Photon EU";
     int attempts;
     bool tcp;
+    bool spanish,leaving,disconnecting,manualRetry;
+    int opened,selection=1;
+    float deadline,roomDeadline;
     void OnFailedToConnectToPhoton(object reason){Status(reason);}
     void OnConnectionFail(object reason){Status(reason);}
     void Status(object reason){
-        status="Photon EU   /   "+(tcp?"TCP":"UDP")+"   /   "+reason;
-        retry=Time.realtimeSinceStartup+15;
+        if(leaving)return;
+        status="Photon EU / "+(tcp?"TCP":"UDP")+" / "+reason;
+        retry=Time.realtimeSinceStartup+1;
         connectingToRoom=waiting=loadingRound=false;
     }
+    void BackToMenu(){
+        if(leaving)return;
+        leaving=true;
+        Application.LoadLevelAsync("Menu");
+        if(PhotonNetwork.connectionState!=ConnectionState.Disconnected)PhotonNetwork.Disconnect();
+    }
+    void StopAttempt(bool manual){
+        manualRetry=manual;
+        if(manual){
+            attempts=0;status=spanish?"Reintentando…":"Retrying...";
+        }else status=spanish?"Tiempo de espera agotado":"Connection timed out";
+        connectingToRoom=waiting=createRoom=false;
+        fadeValue=0;
+        retry=Time.realtimeSinceStartup+.25f;
+        disconnecting=PhotonNetwork.connectionState!=ConnectionState.Disconnected;
+        if(disconnecting)PhotonNetwork.Disconnect();
+    }
+    void ConnectionInput(int direction,bool accept,bool back){
+        if(back){BackToMenu();return;}
+        if(direction!=0)selection=1-selection;
+        if(accept){
+            if(selection==0)BackToMenu();
+            else StopAttempt(true);
+        }
+    }
+    void UpdateConnection(){
+        if(Time.frameCount>opened){
+            ConnectionInput(ConsolePad.X!=0?ConsolePad.X:ConsolePad.Y,ConsolePad.Accept,AnniversaryPad.Return);
+            if(leaving)return;
+        }
+        float now=Time.realtimeSinceStartup;
+        if(connectingToRoom){
+            if(now>=roomDeadline)StopAttempt(false);
+            return;
+        }
+        if(disconnecting){
+            if(PhotonNetwork.connectionState!=ConnectionState.Disconnected)return;
+            disconnecting=false;
+        }
+        if(PhotonNetwork.connectionState!=ConnectionState.Disconnected){
+            if(now>=deadline)StopAttempt(false);
+            return;
+        }
+        if(attempts>=2 || now<retry)return;
+        manualRetry=false;
+        deadline=now+15;
+        retry=now+1;
+        tcp=attempts++>0;
+        status="Photon EU  /  "+(tcp?"TCP":"UDP");
+        try{
+            PhotonNetwork.SwitchToProtocol(tcp?ConnectionProtocol.Tcp:ConnectionProtocol.Udp);
+            PhotonNetwork.UseNameServer=true;
+            PhotonNetwork.playerName=playerName;
+            if(!PhotonNetwork.ConnectUsingSettings(RoomVersion))Status("Connection failed");
+        }catch(Exception ex){Status(ex.GetType().Name);}
+    }
     private void Update(){
+        if(leaving)return;
         if(waiting && PhotonNetwork.room==null)waiting=false;
         if(waiting && !loadingRound){
             var room=PhotonNetwork.room;
@@ -182,60 +253,52 @@ public class ConnectMenu : Photon.MonoBehaviour
             return;
         }
         if(loadingRound)return;
-        if(attempts>=2 && PhotonNetwork.connectionState==ConnectionState.Disconnected && ConsolePad.Accept){
-            attempts=0;retry=0;if(PhotonNetwork.connectionState!=ConnectionState.Disconnected)PhotonNetwork.Disconnect();
-        }
+        if(!PhotonNetwork.insideLobby || connectingToRoom || disconnecting){UpdateConnection();return;}
         if(AnniversaryPad.Return){
             if(createRoom)createRoom=false;
-            else {PhotonNetwork.Disconnect(); Application.LoadLevel(1);}
+            else BackToMenu();
             return;
         }
-        if(attempts>0 && !PhotonNetwork.connected && Time.realtimeSinceStartup>=retry &&
-           (PhotonNetwork.connectionState==ConnectionState.Connecting||PhotonNetwork.connectionState==ConnectionState.InitializingApplication)){
-            status="Photon EU / Timeout";retry=Time.realtimeSinceStartup+2;PhotonNetwork.Disconnect();return;
-        }
-        if(attempts<2 && !PhotonNetwork.connected && Time.realtimeSinceStartup>=retry && PhotonNetwork.connectionState==ConnectionState.Disconnected){
-            retry=Time.realtimeSinceStartup+15;
-            tcp=attempts++>0;
-            PhotonNetwork.SwitchToProtocol(tcp?ConnectionProtocol.Tcp:ConnectionProtocol.Udp);
-            status="Photon EU   /   "+(tcp?"TCP":"UDP");
-            PhotonNetwork.UseNameServer=true;
-            PhotonNetwork.playerName=playerName;
-            channel=UsbOptions.Channel("SL2 "+RoomVersion,PlayerPrefs.GetString("appid",""));
-            PhotonNetwork.ConnectUsingSettings(RoomVersion);
-        }
-        if(PhotonNetwork.insideLobby)allRooms=PhotonNetwork.GetRoomList();
+        allRooms=PhotonNetwork.GetRoomList();
     }
-    private void OnGUI()
-	{
-		if(waiting && PhotonNetwork.room!=null){DrawWaiting();return;}
-        GUI.skin = guiSKin;AnniversaryPad.Begin(createRoom?11:10);
-		GUI.color = Color.white;
-		GUI.depth = -2;
-		if (!PhotonNetwork.insideLobby)
-		{
-			GUI.enabled = false;
-		}
-		else
-		{
-			GUI.enabled = true;
-		}
+    void DrawConnection(){
+        float x=Screen.width*.5f-222,y=Screen.height*.5f-93;
+        GUI.Box(new Rect(x,y,444,186),channel);
+        var centered=new GUIStyle(GUI.skin.label);
+        centered.alignment=TextAnchor.MiddleCenter;
+        bool stopped=attempts>=2 && PhotonNetwork.connectionState==ConnectionState.Disconnected;
+        string state=stopped?(spanish?"Sin conexión":"Offline"):PhotonNetwork.connectionStateDetailed.ToString();
+        int remaining=Mathf.Max(0,Mathf.CeilToInt((connectingToRoom?roomDeadline:deadline)-Time.realtimeSinceStartup));
+        if(!stopped&&!disconnecting)state+="  ·  "+remaining+" s";
+        GUI.Label(new Rect(x+8,y+28,428,27),connectingToRoom?connecting:status,centered);
+        GUI.Label(new Rect(x+8,y+56,428,28),state,centered);
+        for(int i=0;i<2;i++){
+            Rect rect=new Rect(x+18+209*i,y+95,199,40);
+            if(Event.current.type==EventType.MouseMove && rect.Contains(Event.current.mousePosition))selection=i;
+            bool hit=GUI.Button(rect,i==0?(spanish?"Volver":"Back"):(spanish?"Reintentar":"Retry"));
+            if(i==selection){
+                GUI.color=new Color(.34f,1f,.55f);
+                GUI.DrawTexture(new Rect(rect.x,rect.yMax-3,rect.width,3),Texture2D.whiteTexture);
+                GUI.color=Color.white;
+            }
+            if(hit){selection=i;ConnectionInput(0,true,false);}
+        }
+        DS3Hints.Row(new Rect(x+10,y+144,424,30),spanish?"Dpad:Mover|Cross:Elegir|Circle:Volver":"Dpad:Move|Cross:Select|Circle:Back",14);
+    }
+    private void OnGUI(){
+        GUI.skin=guiSKin; GUI.color=Color.white;GUI.enabled=true;GUI.depth=-2;
+        if(leaving){GUI.Box(new Rect(Screen.width/2-90,Screen.height/2-20,180,40),loading);return;}
+        if(loadingRound){FadeScreen();return;}
+        if(waiting && PhotonNetwork.room!=null){DrawWaiting();return;}
+        if(!PhotonNetwork.insideLobby || connectingToRoom || disconnecting){DrawConnection();return;}
+        AnniversaryPad.Begin(createRoom?11:10);
 		GUI.color = new Color(1f, 1f, 1f, 0.9f);
 		GUI.DrawTexture(new Rect(Screen.width - bottom.width, Screen.height - bottom.height, bottom.width, bottom.height), bottom, ScaleMode.ScaleToFit);
 		GUI.color = Color.white;
 		GUILayout.BeginArea(new Rect(Screen.width / 2 - 250, Screen.height / 2 - 150, 500f, 340f), channel, GUI.skin.GetStyle("window"));
 		ShowConnectMenu();
 		GUILayout.EndArea();
-		if (!PhotonNetwork.insideLobby && !loadingRound && !connectingToRoom){
-            GUI.color=Color.white;GUI.enabled=true;
-            float mid=Screen.width*.5f;
-            GUI.Box(new Rect(mid-218,Screen.height*.5f-54,436,108),status+"\n"+PhotonNetwork.connectionStateDetailed);
-            if(GUI.Button(new Rect(mid-201,Screen.height*.5f+6,194,36),"Volver / Back")){PhotonNetwork.Disconnect();Application.LoadLevel(1);}
-            if(GUI.Button(new Rect(mid+7,Screen.height*.5f+6,194,36),"Reintentar / Retry")){
-                attempts=0;retry=0;if(PhotonNetwork.connectionState!=ConnectionState.Disconnected)PhotonNetwork.Disconnect();
-            }
-        }
-		FadeScreen();AnniversaryPad.End();
+		AnniversaryPad.End();
 	}
 
 	private void ShowConnectMenu()
@@ -260,7 +323,7 @@ public class ConnectMenu : Photon.MonoBehaviour
 					GUILayout.FlexibleSpace();
 					if (AnniversaryPad.Row(joinroom, GUILayout.Width(100f)))
 					{
-						PhotonNetwork.JoinRoom(roomInfo.name);
+						bool joining=PhotonNetwork.JoinRoom(roomInfo.name);
 						if (!haslogin)
 						{
 							PhotonNetwork.playerName = playerName;
@@ -269,7 +332,7 @@ public class ConnectMenu : Photon.MonoBehaviour
 						{
 							PhotonNetwork.playerName = ObscuredPrefs.GetString("ZWName");
 						}
-						connectingToRoom = true;
+						connectingToRoom = joining;roomDeadline=Time.realtimeSinceStartup+20;
 						CheckPlayerNameAndRoom();
 						ObscuredPrefs.SetString("PlayerName", playerName);
 					}
@@ -435,13 +498,14 @@ public class ConnectMenu : Photon.MonoBehaviour
 			string[] propsToListInLobby = new string[3] { "MapName", "RoundDuration", "GameMode" };
 			PlayerPrefs.SetString("gamemode", gameMode);
 			PlayerPrefs.SetInt("custardamount", maxPlayers);
-			if (!maxplayers2)
+			roomDeadline=Time.realtimeSinceStartup+20;
+            if (!maxplayers2)
 			{
-				PhotonNetwork.CreateRoom(string.Empty + newRoomName + string.Empty, true, true, 6, hashtable, propsToListInLobby);
+				connectingToRoom=PhotonNetwork.CreateRoom(string.Empty + newRoomName + string.Empty, true, true, 6, hashtable, propsToListInLobby);
 			}
 			else
 			{
-				PhotonNetwork.CreateRoom(newRoomName, true, true, RoomSize(), hashtable, propsToListInLobby);
+				connectingToRoom=PhotonNetwork.CreateRoom(newRoomName, true, true, RoomSize(), hashtable, propsToListInLobby);
 			}
 		}
 		GUILayout.EndHorizontal();
@@ -490,6 +554,7 @@ public class ConnectMenu : Photon.MonoBehaviour
     int RoomSize(){int n;return int.TryParse(totplayers,out n)?Mathf.Clamp(n,2,8):6;}
     void LeaveWaiting(){
         waiting=createRoom=connectingToRoom=false; fadeValue=0;
+        deadline=Time.realtimeSinceStartup+15;
         PhotonNetwork.LeaveRoom();
     }
     void DrawWaiting(){
@@ -519,7 +584,8 @@ public class ConnectMenu : Photon.MonoBehaviour
     }
     private void OnJoinedLobby()
 	{
-		UnityEngine.MonoBehaviour.print("Joined master server");
+		attempts=0;retry=0;disconnecting=false;manualRetry=false;
+        UnityEngine.MonoBehaviour.print("Joined master server");
 	}
 
 	private void OnLeftRoom()
@@ -556,6 +622,9 @@ public class ConnectMenu : Photon.MonoBehaviour
 
 	private void OnDisconnectedFromPhoton()
 	{
-		if(waiting||loadingRound)attempts=0; connectingToRoom=waiting=loadingRound=false;retry=Time.realtimeSinceStartup+2;
+		if(leaving)return;
+        if(waiting||loadingRound)attempts=0;
+        connectingToRoom=waiting=loadingRound=disconnecting=false;
+        retry=Time.realtimeSinceStartup+(manualRetry?.25f:1f);
 	}
 }

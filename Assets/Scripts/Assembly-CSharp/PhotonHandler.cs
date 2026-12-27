@@ -52,8 +52,9 @@ internal class PhotonHandler : Photon.MonoBehaviour, IPhotonPeerListener
 			{
 				return;
 			}
+			int incomingBudget = 96;
 			bool flag = true;
-			while (PhotonNetwork.isMessageQueueRunning && flag)
+			while (PhotonNetwork.isMessageQueueRunning && flag && incomingBudget-- > 0)
 			{
 				flag = PhotonNetwork.networkingPeer.DispatchIncomingCommands();
 			}
@@ -67,8 +68,9 @@ internal class PhotonHandler : Photon.MonoBehaviour, IPhotonPeerListener
 			num = (int)(Time.realtimeSinceStartup * 1000f);
 			if (num > nextSendTickCount)
 			{
+				int outgoingBudget = 48;
 				bool flag2 = true;
-				while (PhotonNetwork.isMessageQueueRunning && flag2)
+				while (PhotonNetwork.isMessageQueueRunning && flag2 && outgoingBudget-- > 0)
 				{
 					flag2 = PhotonNetwork.networkingPeer.SendOutgoingCommands();
 				}

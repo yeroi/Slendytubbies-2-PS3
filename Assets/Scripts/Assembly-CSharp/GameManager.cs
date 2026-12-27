@@ -26,7 +26,24 @@ public class GameManager : Photon.MonoBehaviour
         ConsolePad.Blocked=show;
         if(PhotonNetwork.offlineMode)Time.timeScale=show?0:1;
     }
-    void OnDestroy(){ConsolePad.Blocked=false;Time.timeScale=1;}
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+    bool hasFocus=true;
+    Mechanics match;
+    void OnApplicationFocus(bool state){hasFocus=state;}
+    void LateUpdate(){
+        if(!match)match=FindObjectOfType<Mechanics>();
+        bool capture=hasFocus&&match&&(match.myplayer||match.mymonster)&&!ConsolePad.Blocked&&!ConsolePad.MenuBusy&&Time.timeScale>0&&!(MultiplayerChat.SP&&MultiplayerChat.SP.isChatting);
+        var mode=capture?CursorLockMode.Locked:CursorLockMode.None;
+        if(Cursor.lockState!=mode)Cursor.lockState=mode;
+        if(Cursor.visible==capture)Cursor.visible=!capture;
+    }
+#endif
+    void OnDestroy(){
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
+#endif
+        ConsolePad.Blocked=false;Time.timeScale=1;
+    }
     void OnGUI(){
         if(!ConsolePad.Blocked)return;
         AnniversaryPad.Begin(7);
