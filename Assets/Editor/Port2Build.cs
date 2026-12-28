@@ -21,7 +21,7 @@ public static class Port2Build {
  }
  }
  public static void PS3(){
- PlayerSettings.bundleVersion="1.0.1";
+ PlayerSettings.bundleVersion="1.0.2";
  var so=new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset")[0]);
  so.FindProperty("ps3DLCConfigPath").stringValue="DLCconfig.txt";
  so.ApplyModifiedProperties();AssetDatabase.SaveAssets();
@@ -31,7 +31,7 @@ public static class Port2Build {
  Build("ExportOnline/SLTB20001",BuildTarget.PS3);
  }
  public static void PC(){
- PlayerSettings.bundleVersion="1.0.1";
+ PlayerSettings.bundleVersion="1.0.2";
  PlayerSettings.defaultScreenWidth=1280;PlayerSettings.defaultScreenHeight=720;PlayerSettings.defaultIsFullScreen=false;PlayerSettings.runInBackground=true;
  Build("PCOnline/SL2.exe",BuildTarget.StandaloneWindows64);
  }
