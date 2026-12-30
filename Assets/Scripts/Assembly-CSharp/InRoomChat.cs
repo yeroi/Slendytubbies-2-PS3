@@ -56,7 +56,7 @@ public class InRoomChat : Photon.MonoBehaviour
 		GUILayout.BeginHorizontal();
 		GUI.SetNextControlName("ChatInput");
 		inputLine = GUILayout.TextField(inputLine);
-		if (GUILayout.Button("Send", GUILayout.ExpandWidth(false)))
+		if (PadPointer.LayoutButton("Send", GUILayout.ExpandWidth(false)))
 		{
 			base.photonView.RPC("Chat", PhotonTargets.All, inputLine);
 			inputLine = string.Empty;

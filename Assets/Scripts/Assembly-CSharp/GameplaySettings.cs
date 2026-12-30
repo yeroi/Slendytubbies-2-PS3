@@ -74,13 +74,13 @@ public class GameplaySettings : MonoBehaviour
 			value = GUI.HorizontalSlider(new Rect(Screen.width / 2 - 100, 40f, 200f, 25f), value, 1f, 15f);
 			GUI.Label(new Rect(Screen.width / 2 - 45, Screen.height / 2 - 35, 300f, 20f), cameratype);
 			GUI.Label(new Rect(Screen.width / 2 - 40, Screen.height / 2 - 10, 200f, 20f), modename);
-			if (GUI.Button(new Rect(Screen.width / 2 - 50, Screen.height / 2 + 25, 100f, 20f), change))
+			if (PadPointer.Button(new Rect(Screen.width / 2 - 50, Screen.height / 2 + 25, 100f, 20f), change))
 			{
 				mode++;
 			}
 			PlayerPrefs.SetInt("cameramode", mode);
 			PlayerPrefs.SetFloat("mouse", value);
-			if (GUI.Button(new Rect(Screen.width - 110, Screen.height - 30, 100f, 20f), accept))
+			if (PadPointer.Button(new Rect(Screen.width - 110, Screen.height - 30, 100f, 20f), accept))
 			{
 				showgui = false;
 			}

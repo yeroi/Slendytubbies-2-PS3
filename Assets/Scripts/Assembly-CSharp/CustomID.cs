@@ -39,7 +39,7 @@ public class CustomID : MonoBehaviour
 			GUI.Label(new Rect(Screen.width / 2 - 55, Screen.height / 2 - 35, 300f, 20f), customid);
 			id = GUI.TextField(new Rect(Screen.width / 2 - 100, Screen.height / 2 - 10, 200f, 20f), id);
 			PlayerPrefs.SetString("id", id);
-			if (GUI.Button(new Rect(Screen.width / 2 - 50, Screen.height / 2 + 35, 100f, 20f), accept))
+			if (PadPointer.Button(new Rect(Screen.width / 2 - 50, Screen.height / 2 + 35, 100f, 20f), accept))
 			{
 				showgui = false;
 			}

@@ -275,7 +275,7 @@ public class ConnectMenu : Photon.MonoBehaviour
         for(int i=0;i<2;i++){
             Rect rect=new Rect(x+18+209*i,y+95,199,40);
             if(Event.current.type==EventType.MouseMove && rect.Contains(Event.current.mousePosition))selection=i;
-            bool hit=GUI.Button(rect,i==0?(spanish?"Volver":"Back"):(spanish?"Reintentar":"Retry"));
+            bool hit=PadPointer.Button(rect,i==0?(spanish?"Volver":"Back"):(spanish?"Reintentar":"Retry"));
             if(i==selection){
                 GUI.color=new Color(.34f,1f,.55f);
                 GUI.DrawTexture(new Rect(rect.x,rect.yMax-3,rect.width,3),Texture2D.whiteTexture);

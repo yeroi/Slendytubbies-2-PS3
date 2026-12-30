@@ -65,7 +65,7 @@ public class CharacterSkinWindow : MonoBehaviour
 	{
 		if(ST2ServerPicker.Active)return;
         GUI.skin = guiSkin;
-		if (GUI.Button(new Rect(Screen.width - 300, Screen.height - 40, 300f, 40f), cs))
+		if (PadPointer.Button(new Rect(Screen.width - 300, Screen.height - 40, 300f, 40f), cs))
 		{
 			showwindow = !showwindow;
 		}
@@ -91,20 +91,20 @@ public class CharacterSkinWindow : MonoBehaviour
 		legsurl = GUI.TextField(new Rect(10f, 240f, 280f, 20f), legsurl);
 		if (isenabled != 2)
 		{
-			if (GUI.Button(new Rect(10f, 280f, 280f, 30f), disabled))
+			if (PadPointer.Button(new Rect(10f, 280f, 280f, 30f), disabled))
 			{
 				isenabled = 2;
 			}
 		}
-		else if (GUI.Button(new Rect(10f, 280f, 280f, 30f), enabled))
+		else if (PadPointer.Button(new Rect(10f, 280f, 280f, 30f), enabled))
 		{
 			isenabled = 0;
 		}
-		if (GUI.Button(new Rect(10f, 310f, 280f, 20f), gms))
+		if (PadPointer.Button(new Rect(10f, 310f, 280f, 20f), gms))
 		{
 			Application.OpenURL("http://zeoworks.com/home/forum-17.html");
 		}
-		if (GUI.Button(new Rect(10f, 330f, 280f, 30f), accept))
+		if (PadPointer.Button(new Rect(10f, 330f, 280f, 30f), accept))
 		{
 			PlayerPrefs.SetString("haturl", haturl);
 			PlayerPrefs.SetString("headurl", headurl);

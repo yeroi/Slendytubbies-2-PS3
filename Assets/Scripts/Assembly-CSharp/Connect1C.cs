@@ -17,7 +17,7 @@ public class Connect1C : Photon.MonoBehaviour
 		{
 			GUILayout.Label("Connection status: " + PhotonNetwork.connectionStateDetailed);
 			GUILayout.BeginVertical();
-			if (GUILayout.Button("Connect"))
+			if (PadPointer.LayoutButton("Connect"))
 			{
 				PhotonNetwork.ConnectUsingSettings("1.0");
 			}

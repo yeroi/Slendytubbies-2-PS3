@@ -15,7 +15,7 @@ public class Connect1A : Photon.MonoBehaviour
 		{
 			GUILayout.Label("Connection status: Disconnected");
 			GUILayout.BeginVertical();
-			if (GUILayout.Button("Connect"))
+			if (PadPointer.LayoutButton("Connect"))
 			{
 				PhotonNetwork.ConnectUsingSettings("1.0");
 			}
@@ -25,7 +25,7 @@ public class Connect1A : Photon.MonoBehaviour
 		{
 			GUILayout.Label("Connection status: Connected");
 			GUILayout.Label("Ping to server: " + PhotonNetwork.GetPing());
-			if (GUILayout.Button("Disconnect"))
+			if (PadPointer.LayoutButton("Disconnect"))
 			{
 				PhotonNetwork.Disconnect();
 			}

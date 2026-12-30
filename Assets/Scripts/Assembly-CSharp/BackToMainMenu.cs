@@ -18,7 +18,7 @@ public class BackToMainMenu : Photon.MonoBehaviour
 
 	private void OnGUI()
 	{
-		if (Application.loadedLevel >= 1 && GUI.Button(new Rect(Screen.width - 150, Screen.height - 20, 150f, 20f), "Back to Main Menu"))
+		if (Application.loadedLevel >= 1 && PadPointer.Button(new Rect(Screen.width - 150, Screen.height - 20, 150f, 20f), "Back to Main Menu"))
 		{
 			QuitToMainMenu();
 		}

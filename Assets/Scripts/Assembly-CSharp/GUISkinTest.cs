@@ -59,7 +59,7 @@ public class GUISkinTest : MonoBehaviour
 		{
 			GUILayout.BeginHorizontal();
 			string text = ((i != selectedGUISkin) ? thisGUISkins[i].name : ("--- " + thisGUISkins[i].name + " ---"));
-			if (GUILayout.Button(text))
+			if (PadPointer.LayoutButton(text))
 			{
 				selectedGUISkin = i;
 				rctWindow1 = new Rect(rctWindow1.x, rctWindow1.y, 200f, 100f);
@@ -77,8 +77,8 @@ public class GUISkinTest : MonoBehaviour
 		GUILayout.Label("Im a Label");
 		GUILayout.Box("Im a Box\nIm the second line");
 		GUILayout.Space(4f);
-		GUILayout.Button("Im a Button");
-		GUILayout.Button("Im a ButtonIcon", "ButtonIcon");
+		PadPointer.LayoutButton("Im a Button");
+		PadPointer.LayoutButton("Im a ButtonIcon", "ButtonIcon");
 		GUILayout.TextField("Im a Text Field");
 		GUILayout.TextArea("Im a Text Area\nIm the second line\nIm the third line");
 		blnToggleState = GUILayout.Toggle(blnToggleState, "Im a Toggle");

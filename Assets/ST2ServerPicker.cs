@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 public class ST2ServerPicker:MonoBehaviour{
     static ST2ServerPicker active;
@@ -73,7 +73,7 @@ public class ST2ServerPicker:MonoBehaviour{
             Rect back=new Rect(15,26,121,34);
             Box(back,new Color(.01f,.02f,.02f,.65f));
             DS3Hints.Row(back,spanish?"Circle:Volver":"Circle:Back",14);
-            if(GUI.Button(back,"",GUIStyle.none))Back();
+            if(PadPointer.Button(back,"",GUIStyle.none))Back();
         }
         if(loading)GUI.Label(new Rect(300,238,360,48),spanish?"Conectando...":"Connecting...",text);
         else if(!custom){
@@ -87,7 +87,7 @@ public class ST2ServerPicker:MonoBehaviour{
                 if(row==i)Box(r,new Color(.055f,.23f,.33f,.98f));
                 text.normal.textColor=Color.white;
                 string label=legacy?(spanish?"Servidor #":"Server #")+(i+1):i==0?"SL2   /   PC + PS3":i==1?(spanish?"Servidores PC v2.2":"PC v2.2 servers"):"Custom";
-                if(GUI.Button(r,label,text)){Pick(i);break;}
+                if(PadPointer.Button(r,label,text)){Pick(i);break;}
             }
             pointer=Input.mousePosition;
             DS3Hints.Row(new Rect(345,389,270,32),spanish?"Dpad:Mover|Cross:Elegir":"Dpad:Move|Cross:Select",15);

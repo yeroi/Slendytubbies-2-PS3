@@ -161,7 +161,7 @@ public class Sandbox : Photon.MonoBehaviour
 		{
 			GUI.SetNextControlName("SandboxCommand");
 			commandbox = GUI.TextField(new Rect(Screen.width - 200, 0f, 200f, 30f), commandbox);
-			if (GUI.Button(new Rect(Screen.width - 100, 30f, 100f, 30f), "SEND"))
+			if (PadPointer.Button(new Rect(Screen.width - 100, 30f, 100f, 30f), "SEND"))
 			{
 				ChangeNow();
 			}

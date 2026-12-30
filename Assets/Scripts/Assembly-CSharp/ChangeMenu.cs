@@ -10,12 +10,12 @@ public class ChangeMenu : MonoBehaviour
 	{
 		if (Application.loadedLevelName == "Menu 1")
 		{
-			if (GUI.Button(new Rect(0f, 0f, 140f, 40f), "3D Menu"))
+			if (PadPointer.Button(new Rect(0f, 0f, 140f, 40f), "3D Menu"))
 			{
 				Application.LoadLevel("Menu 2");
 			}
 		}
-		else if (GUI.Button(new Rect(0f, 0f, 140f, 40f), "2D Menu"))
+		else if (PadPointer.Button(new Rect(0f, 0f, 140f, 40f), "2D Menu"))
 		{
 			Application.LoadLevel("Menu 1");
 		}

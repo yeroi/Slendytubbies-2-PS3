@@ -49,7 +49,7 @@ public class Connect1B : MonoBehaviour
 			GUILayout.Label("Connection failed. Check setup and use Setup Wizard to fix configuration.");
 			GUILayout.Label(string.Format("Server: {0}", PhotonNetwork.PhotonServerSettings.ServerAddress));
 			GUILayout.Label(string.Format("AppId: {0}", PhotonNetwork.PhotonServerSettings.AppID));
-			if (GUILayout.Button("Try Again", GUILayout.Width(100f)))
+			if (PadPointer.LayoutButton("Try Again", GUILayout.Width(100f)))
 			{
 				connectFailed = false;
 				PhotonNetwork.ConnectUsingSettings("1.0");
@@ -73,7 +73,7 @@ public class Connect1B : MonoBehaviour
 		GUILayout.BeginHorizontal();
 		GUILayout.Label("JOIN ROOM:", GUILayout.Width(150f));
 		roomName = GUILayout.TextField(roomName);
-		if (GUILayout.Button("GO"))
+		if (PadPointer.LayoutButton("GO"))
 		{
 			PhotonNetwork.JoinRoom(roomName);
 		}
@@ -81,7 +81,7 @@ public class Connect1B : MonoBehaviour
 		GUILayout.BeginHorizontal();
 		GUILayout.Label("CREATE ROOM:", GUILayout.Width(150f));
 		roomName = GUILayout.TextField(roomName);
-		if (GUILayout.Button("GO"))
+		if (PadPointer.LayoutButton("GO"))
 		{
 			PhotonNetwork.CreateRoom(roomName, new RoomOptions
 			{
@@ -95,7 +95,7 @@ public class Connect1B : MonoBehaviour
 		{
 			GUILayout.Label("..no games available...");
 		}
-		else if (GUILayout.Button("GO"))
+		else if (PadPointer.LayoutButton("GO"))
 		{
 			PhotonNetwork.JoinRandomRoom();
 		}
@@ -114,7 +114,7 @@ public class Connect1B : MonoBehaviour
 			{
 				GUILayout.BeginHorizontal();
 				GUILayout.Label(roomInfo.name + " " + roomInfo.playerCount + "/" + roomInfo.maxPlayers);
-				if (GUILayout.Button("JOIN"))
+				if (PadPointer.LayoutButton("JOIN"))
 				{
 					PhotonNetwork.JoinRoom(roomInfo.name);
 				}
@@ -134,7 +134,7 @@ public class Connect1B : MonoBehaviour
 		{
 			GUILayout.Label("ID: " + photonPlayer.ID + " Name: " + photonPlayer.name);
 		}
-		if (GUILayout.Button("Leave room"))
+		if (PadPointer.LayoutButton("Leave room"))
 		{
 			PhotonNetwork.LeaveRoom();
 		}

@@ -98,7 +98,7 @@ public class ServerSelect : MonoBehaviour
 		GUI.skin = guiSkin;
 		if (!isError && !isConnecting)
 		{
-			if (GUI.Button(new Rect(10f, 10f, 120f, 60f), back))
+			if (PadPointer.Button(new Rect(10f, 10f, 120f, 60f), back))
 			{
 				GameObject.Find("root").GetComponent<Menu2Root>().Show(menu);
 				base.enabled = false;
@@ -107,7 +107,7 @@ public class ServerSelect : MonoBehaviour
 			scrollPosition = GUI.BeginScrollView(new Rect(Screen.width / 2 - 195, Screen.height / 2 - 170, 390f, 350f), scrollPosition, new Rect(0f, 0f, 355f, Servers.Count * 80 + 40));
 			for (int i = 0; i < Servers.Count; i++)
 			{
-				if (GUI.Button(new Rect(10f, 20 + 80 * i, 350f, 80f), server + (i + 1)))
+				if (PadPointer.Button(new Rect(10f, 20 + 80 * i, 350f, 80f), server + (i + 1)))
 				{
 					PlayerPrefs.SetString("appid", Servers[i].serverID);
 					PlayerPrefs.SetInt("customserver", 0);
@@ -126,7 +126,7 @@ public class ServerSelect : MonoBehaviour
 		else
 		{
 			GUI.Label(new Rect(Screen.width / 2 - 300, Screen.height / 2 - 30, 600f, 60f), "<b>" + error + "</b>");
-			if (GUI.Button(new Rect(10f, 10f, 120f, 60f), back))
+			if (PadPointer.Button(new Rect(10f, 10f, 120f, 60f), back))
 			{
 				isError = false;
 				isConnecting = false;

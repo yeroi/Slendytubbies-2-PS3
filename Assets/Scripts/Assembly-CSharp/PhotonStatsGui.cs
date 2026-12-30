@@ -67,12 +67,12 @@ public class PhotonStatsGui : MonoBehaviour
 		{
 			GUILayout.BeginHorizontal();
 			statsOn = GUILayout.Toggle(statsOn, "stats on");
-			if (GUILayout.Button("Reset"))
+			if (PadPointer.LayoutButton("Reset"))
 			{
 				PhotonNetwork.networkingPeer.TrafficStatsReset();
 				PhotonNetwork.networkingPeer.TrafficStatsEnabled = true;
 			}
-			flag = GUILayout.Button("To Log");
+			flag = PadPointer.LayoutButton("To Log");
 			GUILayout.EndHorizontal();
 		}
 		string text4 = string.Empty;

@@ -218,24 +218,24 @@ public class Menu1 : MonoBehaviour
 
 	private void MainMenu()
 	{
-		if (GUI.Button(new Rect(Screen.width / 2 - 55, 125f, 110f, 45f), "Play"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 55, 125f, 110f, 45f), "Play"))
 		{
 			show = "Play";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 75, 210f, 150f, 45f), "Online"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 75, 210f, 150f, 45f), "Online"))
 		{
 			show = "Online";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 75, 295f, 150f, 45f), "Option"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 75, 295f, 150f, 45f), "Option"))
 		{
 			show = "Option";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 75, 375f, 150f, 45f), "Credits"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 75, 375f, 150f, 45f), "Credits"))
 		{
 			creditsHeight = 0f;
 			show = "Credits";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 45, 455f, 90f, 45f), "Quit"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 45, 455f, 90f, 45f), "Quit"))
 		{
 			show = "Quit";
 		}
@@ -244,19 +244,19 @@ public class Menu1 : MonoBehaviour
 	private void Play()
 	{
 		GUI.Label(new Rect(0f, 10f, Screen.width, 70f), "Play");
-		if (GUI.Button(new Rect(Screen.width / 2 - 100, 125f, 200f, 45f), "New Game"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 100, 125f, 200f, 45f), "New Game"))
 		{
 			show = "YourCodeHere-Play";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 100, 175f, 200f, 45f), "Continue"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 100, 175f, 200f, 45f), "Continue"))
 		{
 			show = "YourCodeHere-Play";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 100, 225f, 200f, 45f), "Load Game"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 100, 225f, 200f, 45f), "Load Game"))
 		{
 			show = "YourCodeHere-Play";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
 		{
 			show = "Main Menu";
 		}
@@ -265,15 +265,15 @@ public class Menu1 : MonoBehaviour
 	private void Online()
 	{
 		GUI.Label(new Rect(0f, 10f, Screen.width, 70f), "Online");
-		if (GUI.Button(new Rect(Screen.width / 2 - 125, 125f, 250f, 45f), "Join Server"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 125, 125f, 250f, 45f), "Join Server"))
 		{
 			show = "YourCodeHere-Online";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 125, 175f, 250f, 45f), "Host Server"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 125, 175f, 250f, 45f), "Host Server"))
 		{
 			show = "YourCodeHere-Online";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
 		{
 			show = "Main Menu";
 		}
@@ -282,11 +282,11 @@ public class Menu1 : MonoBehaviour
 	private void Option()
 	{
 		GUI.Label(new Rect(0f, 10f, Screen.width, 70f), "Options");
-		if (GUI.Button(new Rect(Screen.width / 2 - 75, 150f, 150f, 45f), "Audio"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 75, 150f, 150f, 45f), "Audio"))
 		{
 			show = "AudioOption";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 75, 225f, 150f, 45f), "Video"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 75, 225f, 150f, 45f), "Video"))
 		{
 			tmpResolutionLevel = resolutionLevel;
 			tmpXResolution = xResolution;
@@ -295,15 +295,15 @@ public class Menu1 : MonoBehaviour
 			tmpQualitySettings = qualitySettings;
 			show = "VideoOption";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 100, 300f, 200f, 45f), "Controls"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 100, 300f, 200f, 45f), "Controls"))
 		{
 			show = "ControlsOption";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 100, 375f, 200f, 45f), "Gameplay"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 100, 375f, 200f, 45f), "Gameplay"))
 		{
 			show = "GameplayOption";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
 		{
 			show = "Main Menu";
 		}
@@ -327,7 +327,7 @@ public class Menu1 : MonoBehaviour
 		GUI.Label(new Rect(Screen.width / 2 + 10, 320f, 300f, 70f), fxValue.ToString());
 		skin.label.alignment = TextAnchor.MiddleCenter;
 		fxValue = GUI.HorizontalSlider(new Rect(Screen.width / 2 - 100, 370f, 200f, 30f), (int)fxValue, 0f, 100f);
-		if (GUI.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
 		{
 			SaveFloat("Music", (int)musicValue);
 			SaveFloat("Voice", (int)voiceValue);
@@ -384,11 +384,11 @@ public class Menu1 : MonoBehaviour
 		{
 			text = "Yes";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 + 50, 335f, 80f, 40f), text))
+		if (PadPointer.Button(new Rect(Screen.width / 2 + 50, 335f, 80f, 40f), text))
 		{
 			tmpFullScreen = !tmpFullScreen;
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 + 20, Screen.height - 60, 120f, 40f), "Apply"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 + 20, Screen.height - 60, 120f, 40f), "Apply"))
 		{
 			qualitySettings = tmpQualitySettings;
 			SaveFloat("qualitySettings", qualitySettings);
@@ -404,7 +404,7 @@ public class Menu1 : MonoBehaviour
 			Screen.SetResolution((int)xResolution, (int)yResolution, fullScreen);
 			show = "Option";
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 120, Screen.height - 60, 100f, 40f), "Back"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 120, Screen.height - 60, 100f, 40f), "Back"))
 		{
 			show = "Option";
 		}
@@ -436,11 +436,11 @@ public class Menu1 : MonoBehaviour
 				changeMoveForwardKey = false;
 				canUseButton = false;
 			}
-			GUI.Button(new Rect(Screen.width / 2 + 10, 115f, 250f, 40f), "...");
+			PadPointer.Button(new Rect(Screen.width / 2 + 10, 115f, 250f, 40f), "...");
 		}
 		else
 		{
-			if (canUseButton && GUI.Button(new Rect(Screen.width / 2 + 10, 115f, 250f, 40f), LoadString("MoveForward")))
+			if (canUseButton && PadPointer.Button(new Rect(Screen.width / 2 + 10, 115f, 250f, 40f), LoadString("MoveForward")))
 			{
 				changeMoveForwardKey = true;
 			}
@@ -467,9 +467,9 @@ public class Menu1 : MonoBehaviour
 				changeMoveBackKey = false;
 				canUseButton = false;
 			}
-			GUI.Button(new Rect(Screen.width / 2 + 10, 165f, 250f, 40f), "...");
+			PadPointer.Button(new Rect(Screen.width / 2 + 10, 165f, 250f, 40f), "...");
 		}
-		else if (canUseButton && GUI.Button(new Rect(Screen.width / 2 + 10, 165f, 250f, 40f), LoadString("MoveBack")))
+		else if (canUseButton && PadPointer.Button(new Rect(Screen.width / 2 + 10, 165f, 250f, 40f), LoadString("MoveBack")))
 		{
 			if (!changeMoveBackKey)
 			{
@@ -498,9 +498,9 @@ public class Menu1 : MonoBehaviour
 				changeMoveLeftKey = false;
 				canUseButton = false;
 			}
-			GUI.Button(new Rect(Screen.width / 2 + 10, 215f, 250f, 40f), "...");
+			PadPointer.Button(new Rect(Screen.width / 2 + 10, 215f, 250f, 40f), "...");
 		}
-		else if (canUseButton && GUI.Button(new Rect(Screen.width / 2 + 10, 215f, 250f, 40f), LoadString("MoveLeft")))
+		else if (canUseButton && PadPointer.Button(new Rect(Screen.width / 2 + 10, 215f, 250f, 40f), LoadString("MoveLeft")))
 		{
 			if (!changeMoveLeftKey)
 			{
@@ -529,9 +529,9 @@ public class Menu1 : MonoBehaviour
 				changeMoveRightKey = false;
 				canUseButton = false;
 			}
-			GUI.Button(new Rect(Screen.width / 2 + 10, 265f, 250f, 40f), "...");
+			PadPointer.Button(new Rect(Screen.width / 2 + 10, 265f, 250f, 40f), "...");
 		}
-		else if (canUseButton && GUI.Button(new Rect(Screen.width / 2 + 10, 265f, 250f, 40f), LoadString("MoveRight")))
+		else if (canUseButton && PadPointer.Button(new Rect(Screen.width / 2 + 10, 265f, 250f, 40f), LoadString("MoveRight")))
 		{
 			if (!changeMoveRightKey)
 			{
@@ -560,9 +560,9 @@ public class Menu1 : MonoBehaviour
 				changeFireKey = false;
 				canUseButton = false;
 			}
-			GUI.Button(new Rect(Screen.width / 2 + 10, 365f, 250f, 40f), "...");
+			PadPointer.Button(new Rect(Screen.width / 2 + 10, 365f, 250f, 40f), "...");
 		}
-		else if (canUseButton && GUI.Button(new Rect(Screen.width / 2 + 10, 365f, 250f, 40f), LoadString("Fire")))
+		else if (canUseButton && PadPointer.Button(new Rect(Screen.width / 2 + 10, 365f, 250f, 40f), LoadString("Fire")))
 		{
 			if (!changeFireKey)
 			{
@@ -591,9 +591,9 @@ public class Menu1 : MonoBehaviour
 				changeAimKey = false;
 				canUseButton = false;
 			}
-			GUI.Button(new Rect(Screen.width / 2 + 10, 415f, 250f, 40f), "...");
+			PadPointer.Button(new Rect(Screen.width / 2 + 10, 415f, 250f, 40f), "...");
 		}
-		else if (canUseButton && GUI.Button(new Rect(Screen.width / 2 + 10, 415f, 250f, 40f), LoadString("Aim")))
+		else if (canUseButton && PadPointer.Button(new Rect(Screen.width / 2 + 10, 415f, 250f, 40f), LoadString("Aim")))
 		{
 			if (!changeAimKey)
 			{
@@ -603,7 +603,7 @@ public class Menu1 : MonoBehaviour
 		}
 		skin.label.fontSize = 20;
 		skin.label.alignment = TextAnchor.MiddleCenter;
-		if (GUI.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
 		{
 			show = "Option";
 		}
@@ -637,11 +637,11 @@ public class Menu1 : MonoBehaviour
 			text2 = "Yes";
 		}
 		GUI.Label(new Rect(-40f, 200f, Screen.width, 70f), "Subtitles: ");
-		if (GUI.Button(new Rect(Screen.width / 2 + 40, 215f, 80f, 40f), text2))
+		if (PadPointer.Button(new Rect(Screen.width / 2 + 40, 215f, 80f, 40f), text2))
 		{
 			subtitles = !subtitles;
 		}
-		if (GUI.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
 		{
 			SaveFloat("Difficulty", difficulty);
 			SaveBool("Subtitles", subtitles);
@@ -668,7 +668,7 @@ public class Menu1 : MonoBehaviour
 		GUI.Label(new Rect(0f, -780f + creditsHeight, Screen.width, 60f), "Video Editor: David");
 		GUI.EndGroup();
 		creditsHeight += 50f * Time.deltaTime;
-		if (GUI.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
 		{
 			skin.label.fontSize = 20;
 			show = "Main Menu";
@@ -678,11 +678,11 @@ public class Menu1 : MonoBehaviour
 	private void Quit()
 	{
 		GUI.Label(new Rect(0f, Screen.height / 2 - 100, Screen.width, 60f), "Are you sure you want to quit the game");
-		if (GUI.Button(new Rect(Screen.width / 2 - 105, Screen.height / 2 - 10, 80f, 40f), "Yes"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 105, Screen.height / 2 - 10, 80f, 40f), "Yes"))
 		{
 			Application.Quit();
 		}
-		else if (GUI.Button(new Rect(Screen.width / 2 + 15, Screen.height / 2 - 10, 70f, 40f), "No"))
+		else if (PadPointer.Button(new Rect(Screen.width / 2 + 15, Screen.height / 2 - 10, 70f, 40f), "No"))
 		{
 			show = "Main Menu";
 		}
@@ -691,7 +691,7 @@ public class Menu1 : MonoBehaviour
 	private void YourCodeHerePlay()
 	{
 		GUI.Label(new Rect(0f, Screen.height / 2 - 100, Screen.width, 60f), "Your Code Here");
-		if (GUI.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
 		{
 			skin.label.fontSize = 20;
 			show = "Play";
@@ -701,7 +701,7 @@ public class Menu1 : MonoBehaviour
 	private void YourCodeHereOnline()
 	{
 		GUI.Label(new Rect(0f, Screen.height / 2 - 100, Screen.width, 60f), "Your Code Here");
-		if (GUI.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
+		if (PadPointer.Button(new Rect(Screen.width / 2 - 50, Screen.height - 60, 100f, 40f), "Back"))
 		{
 			skin.label.fontSize = 20;
 			show = "Online";
